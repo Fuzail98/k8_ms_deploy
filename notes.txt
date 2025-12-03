@@ -1,0 +1,17 @@
+docker build:
+    docker build -t <image_name>:<tag> ./path/of/dir/with/Dockerfile
+
+create kind cluster:
+    kind create cluster --name <name-of-cluster>
+
+Load the built image into the cluster:
+    kind load docker-image <docker-image-name> --name <name-of-cluster>
+
+Create Yaml files
+
+Deploy each service separately:
+    kubectl apply -f k8s/<file_namekind >.yaml
+
+Get pods info
+    kubectl get pods
+    kubectl get svc

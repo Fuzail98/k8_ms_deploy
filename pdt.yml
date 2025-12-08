@@ -16,9 +16,16 @@ spec:
     spec:
       containers:
       - name: product-service
-        image: pdt:1.0
+        image: mujtaba7794/pdt:latest
         ports:
         - containerPort: 4000
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "250m"
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
 ---
 apiVersion: v1
 kind: Service

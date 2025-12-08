@@ -17,9 +17,16 @@ spec:
     spec:
       containers:
       - name: order-service
-        image: order:2.0
+        image: mujtaba7794/order:latest
         ports:
         - containerPort: 4001
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "250m"
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
 ---
 apiVersion: v1
 kind: Service

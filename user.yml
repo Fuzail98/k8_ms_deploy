@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: user-service
+  namespace: dev
   labels:
     app: user-service
 spec:
@@ -16,14 +17,22 @@ spec:
     spec:
       containers:
       - name: user-service
-        image: user:1.0
+        image: mujtaba7794/user:latest
         ports:
         - containerPort: 4002
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "500m"
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: user-service
+  namespace: dev
 spec:
   type: ClusterIP # Internal service
   selector:
